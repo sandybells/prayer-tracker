@@ -39,7 +39,7 @@ const PrayerTrackerApp = () => {
     return `Week ${Math.floor(diff / oneWeek)}`;
   };
 
-  const initializeApp = async () => {
+  const initializeApp = () => {
     try {
       const savedClass = localStorage.getItem('current-class');
       const allClassesStr = localStorage.getItem('all-classes');
@@ -570,10 +570,10 @@ const PrayerTrackerApp = () => {
               Logout
             </button>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 overflow-x-auto">
             <button
               onClick={() => setTeacherTab('overview')}
-              className={`px-4 py-2 rounded-lg transition ${
+              className={`px-4 py-2 rounded-lg transition whitespace-nowrap ${
                 teacherTab === 'overview' ? 'bg-white text-indigo-600' : 'bg-white/20 hover:bg-white/30'
               }`}
             >
@@ -581,7 +581,7 @@ const PrayerTrackerApp = () => {
             </button>
             <button
               onClick={() => setTeacherTab('leaderboard')}
-              className={`px-4 py-2 rounded-lg transition ${
+              className={`px-4 py-2 rounded-lg transition whitespace-nowrap ${
                 teacherTab === 'leaderboard' ? 'bg-white text-indigo-600' : 'bg-white/20 hover:bg-white/30'
               }`}
             >
@@ -589,7 +589,7 @@ const PrayerTrackerApp = () => {
             </button>
             <button
               onClick={() => setTeacherTab('manage')}
-              className={`px-4 py-2 rounded-lg transition ${
+              className={`px-4 py-2 rounded-lg transition whitespace-nowrap ${
                 teacherTab === 'manage' ? 'bg-white text-indigo-600' : 'bg-white/20 hover:bg-white/30'
               }`}
             >
@@ -668,8 +668,8 @@ const PrayerTrackerApp = () => {
               <h2 className="text-2xl font-bold mb-6">Manage Students</h2>
               <div className="space-y-3">
                 {students.map(student => (
-                  <div key={student.id} className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
-                    <div className="flex-1">
+                  <div key={student.id} className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg flex-wrap">
+                    <div className="flex-1 min-w-[200px]">
                       {editingStudent === student.id ? (
                         <input
                           type="text"
@@ -737,7 +737,7 @@ const PrayerTrackerApp = () => {
     );
   }
 
-if (view === 'classSetup') return <ClassSetupView />;
+  if (view === 'classSetup') return <ClassSetupView />;
   if (view === 'login') return <LoginView />;
   if (view === 'student') return <StudentView />;
   if (view === 'teacher') return <TeacherView />;
